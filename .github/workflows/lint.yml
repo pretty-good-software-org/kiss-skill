@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
 
+permissions: {}
+
 env:
   MISE_ENV: ci
 
@@ -18,6 +20,8 @@ jobs:
   lint:
     name: Lint
     runs-on: [self-hosted, Linux, ARM64]
+    permissions:
+      contents: read
     timeout-minutes: 5
     steps:
       - uses: pretty-good-software-org/ci-shared/actions/setup/mise@d849c5eec90735f14291eb9a0e61733ed38cfb38 # v1
