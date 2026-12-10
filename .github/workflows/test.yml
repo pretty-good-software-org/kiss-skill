@@ -9,6 +9,7 @@ permissions: {}
 
 env:
   MISE_ENV: ci
+  MISE_AUTO_INSTALL: "false"
 
 # One live run per ref — a new push supersedes the queued/running one
 # instead of piling up when runners are saturated or offline.
