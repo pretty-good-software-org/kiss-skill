@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
 
+permissions: {}
+
 env:
   MISE_ENV: ci
 
@@ -18,9 +20,15 @@ jobs:
   test:
     name: Test
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 10
     steps:
-      - uses: pretty-good-software-org/ci-shared/actions/setup/mise@6e09ede327cde761985a2bbeda3e7fa4f6ae720c # v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          install-args: github:microsoft/apm python uv
+          persist-credentials: false
+      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
+        with:
+          version: "2026.7.7"
+          install_args: github:microsoft/apm python uv
       - run: mise run test:default
