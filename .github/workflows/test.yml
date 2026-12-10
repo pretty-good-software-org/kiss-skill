@@ -17,7 +17,7 @@ concurrency:
 jobs:
   test:
     name: Test
-    runs-on: [self-hosted, Linux, ARM64]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: pretty-good-software-org/ci-shared/actions/setup/mise@6e09ede327cde761985a2bbeda3e7fa4f6ae720c # v1
