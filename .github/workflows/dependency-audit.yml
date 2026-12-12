@@ -1,0 +1,37 @@
+name: Dependency Audit
+
+on:
+  pull_request:
+  schedule:
+    # Weekly on Monday at 06:00 UTC.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: dependency-audit-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run dependency audit
+        # yamllint disable rule:line-length
+        run: |
+          docker run --rm \
+            -e GITHUB_STEP_SUMMARY=/tmp/summary.md \
+            -v "${GITHUB_WORKSPACE}:/work:ro" \
+            -v "${GITHUB_STEP_SUMMARY}:/tmp/summary.md" \
+            -w /work \
+            ghcr.io/pretty-good-software-org/dependency-audit@sha256:88f6b0f8d57ee93bf1cc4ad9af0efa8960de1372f6b3704164bd6ee7d0d30ba6
+        # yamllint enable rule:line-length
